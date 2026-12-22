@@ -1,22 +1,85 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { OG_IMAGE, SITE_URL } from "@/lib/seo";
+
+const WHATSAPP_PHONE = "+55-51-98922-5787";
+const INSTAGRAM_URL = "https://instagram.com/andrerediss";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#andre`,
+      name: "André Rediss",
+      url: `${SITE_URL}/`,
+      image: OG_IMAGE,
+      jobTitle: "Personal Trainer & Muay Thai Coach",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Guaíba",
+        addressRegion: "RS",
+        addressCountry: "BR",
+      },
+      sameAs: [INSTAGRAM_URL],
+      knowsAbout: [
+        "Personal Trainer",
+        "Muay Thai",
+        "Musculação",
+        "Artes Marciais",
+        "Estética Corporal",
+      ],
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${SITE_URL}/#negocio`,
+      name: "André Rediss — Personal Trainer e Muay Thai",
+      alternateName: "Team Rediss",
+      url: `${SITE_URL}/`,
+      image: OG_IMAGE,
+      logo: OG_IMAGE,
+      telephone: WHATSAPP_PHONE,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Guaíba",
+        addressRegion: "RS",
+        addressCountry: "BR",
+      },
+      areaServed: { "@type": "City", name: "Guaíba" },
+      founder: { "@id": `${SITE_URL}/#andre` },
+      sameAs: [INSTAGRAM_URL],
+      makesOffer: [
+        {
+          "@type": "Offer",
+          url: `${SITE_URL}/treinar/personal`,
+          itemOffered: { "@type": "Service", name: "Personal Trainer" },
+        },
+        {
+          "@type": "Offer",
+          url: `${SITE_URL}/treinar/muaythai`,
+          itemOffered: { "@type": "Service", name: "Muay Thai Particular" },
+        },
+      ],
+    },
+  ],
+};
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          A página que você procura não existe ou mudou de endereço.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Voltar ao início
           </Link>
         </div>
       </div>
@@ -42,22 +105,29 @@ export const Route = createRootRoute({
         content:
           "Personal Trainer e Treinador de Muay Thai em Guaíba - RS. Mais de 27 anos de Artes Marciais.",
       },
-      { property: "og:image", content: "https://andrerediss.com/logo.png" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "1200" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:site_name", content: "André Rediss" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "André Rediss — Personal Trainer & Muay Thai Coach" },
       {
         name: "twitter:description",
         content:
           "Personal Trainer e Treinador de Muay Thai em Guaíba - RS. Mais de 27 anos de Artes Marciais.",
       },
-      { name: "twitter:image", content: "https://andrerediss.com/logo.png" },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -84,28 +154,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "André Rediss",
-              url: "https://andrerediss.com",
-              image: "https://andrerediss.com/logo.png",
-              jobTitle: "Personal Trainer & Muay Thai Coach",
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Guaíba",
-                addressRegion: "RS",
-                addressCountry: "BR",
-              },
-              sameAs: ["https://instagram.com/andrerediss"],
-              knowsAbout: [
-                "Personal Trainer",
-                "Muay Thai",
-                "Musculação",
-                "Artes Marciais",
-                "Estética Corporal",
-              ],
-            }),
+            __html: JSON.stringify(structuredData),
           }}
         />
       </head>

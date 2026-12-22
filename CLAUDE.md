@@ -29,7 +29,7 @@ This is a marketing site for Andre Rediss (Personal Trainer and Muay Thai Coach)
 - **shadcn/ui** components (Radix UI primitives) live in `src/components/ui/` — these are vendored, edit in place
 - **Vite** configured via `@lovable.dev/vite-tanstack-config`; production SSR is served by `server.mjs`
 
-**Routing:** TanStack Router file-based. `src/routeTree.gen.ts` is auto-generated and must not be edited by hand. Routes live in `src/routes/`. The root layout (`__root.tsx`) sets the HTML shell, `<head>` defaults, and 404 handler. Each route can override `head()` meta. Parent routes that have children render an `Outlet`; for example, `treinar/turma.tsx` is the layout for the turma pages.
+**Routing:** TanStack Router file-based. `src/routeTree.gen.ts` is auto-generated and must not be edited by hand. Routes live in `src/routes/`. The root layout (`__root.tsx`) sets the HTML shell, `<head>` defaults, and 404 handler. Each route can override `head()` meta. Parent routes that have children render an `Outlet`; for example, `treinar/turma.tsx` is the layout for the turma page. Route `head()`s use `pageSeo()` from `src/lib/seo.ts`, which sets title, description, canonical, and the Open Graph/Twitter tags so pages do not inherit the home preview.
 
 **Design system:** Defined entirely in `src/styles.css`.
 - All colors use `oklch` format. The site is dark-only (`:root` has dark values; `.dark` block is unused boilerplate from the template).
@@ -40,14 +40,11 @@ This is a marketing site for Andre Rediss (Personal Trainer and Muay Thai Coach)
 
 **Home route (`src/routes/index.tsx`):** The page uses inline section components: `Hero → Bio → Services → CTAFooter → WebDevPromo → FooterBar`. Contact links are module-level constants at the top of the file.
 
-**Turma flow:** There are two turmas, one folder each under `src/routes/treinar/turma/` — `studio-top-fitness/` and `ct-ishigeki/` — and each has a page plus its own waiting-list form under `interesse.tsx`. Neither turma has started: the pages read "Em breve" and must not announce a start date until the turma is confirmed. The forms stay open as waiting lists only — they must not promise a spot or an enrollment, and must not redirect users to WhatsApp.
+**Turma flow:** There is a single Muay Thai turma waiting list at `/treinar/turma` (`src/routes/treinar/turma/index.tsx`), with no gym named. It collects name, WhatsApp, age, and preferred shift and posts to `/webhook/interesse/turma`, which stores rows in the `interessados_turma_muay_thai` Data Table. The former per-gym pages (`studio-top-fitness`, `ct-ishigeki`) were removed; `server.mjs` 301-redirects their URLs to `/treinar/turma`. The `/webhook/interesse/turma-ishigeki` webhook is no longer used by the site. The turma has not started: the page reads "Em breve" and must not announce a start date or location until it is confirmed. The form is a waiting list only — it must not promise a spot or an enrollment, and must not redirect users to WhatsApp.
 
-| Turma | Webhook | Data Table | Form fields |
-| --- | --- | --- | --- |
-| Studio Top Fitness | `/webhook/interesse/turma` | `interessados_turma_muay_thai` | name, WhatsApp, age, preferred shift |
-| CT Ishigeki | `/webhook/interesse/turma-ishigeki` | `interessados_turma_ct_ishigeki` | name, WhatsApp, age |
+When the turma opens, update `/treinar/turma`, the card in `/treinar`, and the meta descriptions of both routes.
 
-When a turma opens, update the unit page, the card in `/treinar/turma`, the card in `/treinar`, and the meta descriptions of all four routes — each one states the turma's status.
+**SEO files:** `public/sitemap.xml` lists every public page (update it when adding or removing routes). `server.mjs` serves `.xml`/`.txt` with proper content types and 301-redirects trailing-slash URLs to the canonical path. The share image is `public/og-image.jpg`; favicons are `public/favicon.ico`, `public/icon-192.png`, and `public/apple-touch-icon.png`.
 
 **Booking flow:** `/treinar/personal/agendar` and `/treinar/muaythai/agendar` render `BookingCalendar`, which reads free slots from `/webhook/slots/...` and posts the booking to `/webhook/agendar/...`. All n8n webhooks live on `https://n8n.marcaki.com` and are unauthenticated — never put anything but public form input through them.
 

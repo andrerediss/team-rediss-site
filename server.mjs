@@ -10,11 +10,19 @@ const MIME = {
   ".css": "text/css",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".webp": "image/webp",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".woff2": "font/woff2",
   ".woff": "font/woff",
 };
+
+// Location relativo: mantém o domínio e o https vistos pelo visitante, atrás do proxy.
+function permanentRedirect(location) {
+  return new Response(null, { status: 301, headers: { location } });
+}
 
 async function fetchWithStatic(request) {
   const url = new URL(request.url);
@@ -23,6 +31,17 @@ async function fetchWithStatic(request) {
     url.hostname = "andrerediss.com";
     url.protocol = "https:";
     return Response.redirect(url, 301);
+  }
+
+  // Páginas antigas das turmas por academia: hoje há uma única lista de espera.
+  if (/^\/treinar\/turma\/(studio-top-fitness|ct-ishigeki)(\/|$)/.test(url.pathname)) {
+    return permanentRedirect("/treinar/turma");
+  }
+
+  // Endereço canônico sem barra no final (o roteador responderia com 307).
+  if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
+    // Junta barras iniciais repetidas para "//outro-site.com/" não virar redirecionamento externo.
+    return permanentRedirect("/" + url.pathname.replace(/^\/+|\/+$/g, "") + url.search);
   }
 
   const filePath = join(CLIENT_DIR, url.pathname);

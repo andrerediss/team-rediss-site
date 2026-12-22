@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Instagram, Dumbbell, Flame, Laptop, ArrowRight } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-hero.webp";
 import { useReveal } from "@/hooks/use-reveal";
-import { useEffect } from "react";
+import { pageSeo } from "@/lib/seo";
 
 const WHATSAPP = "https://wa.me/5551989225787";
 const INSTAGRAM = "https://instagram.com/andrerediss";
@@ -15,53 +15,26 @@ function calcYears(birthYear: number, startAge: number): number {
 
 export const Route = createFileRoute("/")({
   component: Index,
-  head: () => ({
-    meta: [
-      { title: "André Rediss — Personal Trainer & Muay Thai Coach em Guaíba" },
-      {
-        name: "description",
-        content:
-          "Personal Trainer e Treinador de Muay Thai em Guaíba e região. Mais de 27 anos de Artes Marciais. Especialista em Musculação e Estética Corporal. Treino com método e resultado real.",
-      },
-      {
-        name: "keywords",
-        content:
-          "personal trainer Guaíba, personal trainer Porto Alegre, personal trainer Rio Grande do Sul, personal trainer online, Muay Thai Guaíba, musculação Guaíba, treino funcional Guaíba, emagrecimento Guaíba, hipertrofia, definição muscular, estética corporal, bodybuilding, condicionamento físico, perda de peso, ganho de massa muscular, treino para emagrecer, treino para mulheres, treino para homens, saúde e bem estar, qualidade de vida, performance esportiva, lutas Guaíba, artes marciais Guaíba, defesa pessoal, Muay Thai iniciante, kickboxing, treino de luta, academia de lutas, arte marcial para adultos, arte marcial para crianças, educação física, pós-graduação bodybuilding, professor de lutas, treinador profissional, André Rediss, Team Rediss, treino online, academia Porto Alegre Sul",
-      },
-      { name: "author", content: "André Rediss" },
-      { name: "geo.region", content: "BR-RS" },
-      { name: "geo.placename", content: "Guaíba, Rio Grande do Sul" },
-      { property: "og:title", content: "André Rediss — Personal Trainer & Muay Thai Coach" },
-      {
-        property: "og:description",
-        content:
-          "Muay Thai com quem viveu o esporte. Musculação com quem estudou a fundo. Performance, saúde e estética em Guaíba e região.",
-      },
-      { property: "og:image", content: "https://andrerediss.com/logo.png" },
-      { property: "og:url", content: "https://andrerediss.com" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "André Rediss — Personal Trainer & Muay Thai Coach" },
-      {
-        name: "twitter:description",
-        content: "Muay Thai com quem viveu o esporte. Musculação com quem estudou a fundo.",
-      },
-      { name: "twitter:image", content: "https://andrerediss.com/logo.png" },
-    ],
-    links: [{ rel: "canonical", href: "https://andrerediss.com" }],
-  }),
+  head: () => {
+    const seo = pageSeo({
+      path: "/",
+      title: "André Rediss — Personal Trainer & Muay Thai Coach em Guaíba",
+      description:
+        "Personal Trainer e Treinador de Muay Thai em Guaíba e região. Mais de 27 anos de Artes Marciais. Especialista em Musculação e Estética Corporal. Treino com método e resultado real.",
+      socialTitle: "André Rediss — Personal Trainer & Muay Thai Coach",
+    });
+    return {
+      ...seo,
+      meta: [
+        ...seo.meta,
+        { name: "geo.region", content: "BR-RS" },
+        { name: "geo.placename", content: "Guaíba, Rio Grande do Sul" },
+      ],
+    };
+  },
 });
 
 function Index() {
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.gtag) {
-      window.gtag("pageview", {
-        page_path: "/",
-        page_title: "André Rediss — Personal Trainer & Muay Thai Coach",
-      });
-    }
-  }, []);
-
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Hero />
@@ -92,7 +65,6 @@ function Hero() {
       </a>
 
       <div className="flex flex-col items-center text-center">
-        <h1 className="sr-only">André Rediss — Personal Trainer & Muay Thai Coach</h1>
         <p className="mb-6 font-display text-sm font-black uppercase tracking-[0.4em] text-white/80">
           Team Rediss
         </p>
@@ -102,14 +74,21 @@ function Hero() {
             alt="André Rediss — Personal Trainer & Muay Thai Coach"
             width={360}
             height={360}
+            fetchPriority="high"
             className="block h-auto w-[240px] rounded-2xl sm:w-[300px] md:w-[340px]"
           />
         </div>
-        <p className="mt-8 text-sm uppercase tracking-[0.3em] text-muted-foreground sm:text-base">
+        {/* h1 com a mesma aparência do texto de antes (fonte do corpo, não a de títulos) */}
+        <h1
+          className="mt-8 text-sm uppercase tracking-[0.3em] text-muted-foreground sm:text-base"
+          style={{ fontFamily: "var(--font-body)" }}
+        >
+          <span className="sr-only">André Rediss — </span>
           Personal Trainer
           <br />
           Muay Thai Coach
-        </p>
+          <span className="sr-only"> em Guaíba - RS</span>
+        </h1>
         <div className="mt-6 h-[3px] w-24 bg-primary" />
         <Link
           to="/treinar"

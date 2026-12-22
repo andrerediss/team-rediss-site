@@ -1,21 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Dumbbell, Flame, Users, ArrowRight, ChevronLeft } from "lucide-react";
 import { useReveal } from "@/hooks/use-reveal";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/treinar/")({
   component: TreinarPage,
-  head: () => ({
-    meta: [
-      { title: "Escolha seu Treino — André Rediss" },
-      {
-        name: "description",
-        content:
-          "Personal Trainer, Muay Thai individual ou em turma. Veja valores, localização e agende seu treino com André Rediss em Guaíba - RS.",
-      },
-      { property: "og:url", content: "https://andrerediss.com/treinar" },
-    ],
-    links: [{ rel: "canonical", href: "https://andrerediss.com/treinar" }],
-  }),
+  head: () =>
+    pageSeo({
+      path: "/treinar",
+      title: "Escolha seu Treino: Personal e Muay Thai em Guaíba — André Rediss",
+      description:
+        "Personal Trainer, Muay Thai particular ou em turma em Guaíba - RS. Veja valores e agende sua aula experimental com André Rediss.",
+    }),
 });
 
 const services = [
@@ -37,7 +33,7 @@ const services = [
     to: "/treinar/turma",
     icon: Users,
     label: "Muay Thai Turma",
-    desc: "Turmas no Studio Top Fitness e no CT Ishigeki. Entre na lista de espera.",
+    desc: "Turma de Muay Thai em breve. Entre na lista de espera.",
     tag: "Em breve",
   },
 ];

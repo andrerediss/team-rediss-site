@@ -2,15 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft, Dumbbell } from "lucide-react";
 import BookingCalendar from "@/components/BookingCalendar";
 import { SLOTS_ENDPOINTS } from "@/lib/slots";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/treinar/personal/agendar")({
   component: PersonalAgendarPage,
-  head: () => ({
-    meta: [
-      { title: "Agendar Aula Experimental — Personal Trainer — André Rediss" },
-      { name: "description", content: "Agende sua aula experimental de Personal Trainer com André Rediss em Guaíba - RS." },
-    ],
-  }),
+  head: () =>
+    pageSeo({
+      path: "/treinar/personal/agendar",
+      title: "Agendar Aula Experimental — Personal Trainer — André Rediss",
+      description:
+        "Agende sua aula experimental de Personal Trainer com André Rediss em Guaíba - RS.",
+    }),
 });
 
 function PersonalAgendarPage() {

@@ -38,25 +38,21 @@ npm run format
 - `src/routes/`: rotas file-based do TanStack Router.
 - `src/routes/treinar/`: seletor de modalidade (Personal, Muay Thai particular e turma).
 - `src/routes/treinar/personal/` e `src/routes/treinar/muaythai/`: planos, local e agendamento de aula experimental.
-- `src/routes/treinar/turma/`: seletor entre as duas turmas, com uma pasta por unidade (`studio-top-fitness/` e `ct-ishigeki/`), cada uma com a página da turma e sua lista de espera.
+- `src/routes/treinar/turma/`: lista de espera da turma de Muay Thai (`index.tsx`), sem academia definida.
+- `src/lib/seo.ts`: `pageSeo()`, que monta título, descrição, canonical e as tags de prévia (Open Graph/Twitter) de cada rota.
 - `src/components/`: componentes reutilizáveis e primitives shadcn/ui.
 - `src/styles.css`: tokens visuais, tipografia e estilos globais.
 - `src/routeTree.gen.ts`: arquivo gerado automaticamente pelo roteador; não editar manualmente.
 
-## Turmas De Muay Thai
+## Turma De Muay Thai
 
-Existem duas turmas, cada uma com página e formulário próprios:
+Há uma única lista de espera, em `/treinar/turma`, sem academia definida. As antigas páginas por unidade (`/treinar/turma/studio-top-fitness` e `/treinar/turma/ct-ishigeki`, com seus `/interesse`) foram removidas e redirecionam com 301 para `/treinar/turma` no `server.mjs`.
 
-| Turma | Página | Lista de espera | Webhook n8n | Data Table |
-| --- | --- | --- | --- | --- |
-| Studio Top Fitness | `/treinar/turma/studio-top-fitness` | `.../interesse` | `/webhook/interesse/turma` | `interessados_turma_muay_thai` |
-| CT Ishigeki | `/treinar/turma/ct-ishigeki` | `.../interesse` | `/webhook/interesse/turma-ishigeki` | `interessados_turma_ct_ishigeki` |
+O formulário coleta nome, WhatsApp, idade e turno de interesse e envia para `/webhook/interesse/turma` (workflow "Receber interesse da turma de Muay Thai"), que valida os dados, grava na Data Table `interessados_turma_muay_thai` com status `novo` e devolve uma confirmação ao site. O webhook `/webhook/interesse/turma-ishigeki` e a Data Table `interessados_turma_ct_ishigeki` não são mais usados pelo site; as inscrições antigas continuam lá.
 
-**Nenhuma das turmas começou.** As páginas exibem "Em breve" e não anunciam data de início — o texto do site não deve voltar a citar datas enquanto a turma não for confirmada. Os formulários continuam abertos, mas apenas como lista de espera: não prometem vaga nem matrícula.
+**A turma ainda não começou.** A página exibe "Em breve" e não anuncia data de início nem local enquanto a turma não for confirmada. O formulário funciona apenas como lista de espera: não promete vaga nem matrícula e não redireciona para o WhatsApp.
 
-Os formulários não redirecionam para o WhatsApp. O do Studio Top Fitness coleta nome, WhatsApp, idade e turno de interesse; o do CT Ishigeki coleta nome, WhatsApp e idade. Os workflows n8n validam os dados, gravam a inscrição na Data Table correspondente com status `novo` e devolvem uma confirmação ao site.
-
-Ao abrir uma turma, atualize a página da unidade, o card em `/treinar/turma`, o card em `/treinar` e as meta descriptions das quatro rotas — todas mencionam o estado da turma.
+Ao abrir a turma, atualize a página `/treinar/turma`, o card em `/treinar` e as meta descriptions das duas rotas.
 
 ## Agendamento De Aula Experimental
 

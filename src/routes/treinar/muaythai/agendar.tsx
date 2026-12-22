@@ -2,15 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft, Flame } from "lucide-react";
 import BookingCalendar from "@/components/BookingCalendar";
 import { SLOTS_ENDPOINTS } from "@/lib/slots";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/treinar/muaythai/agendar")({
   component: MuayThaiAgendarPage,
-  head: () => ({
-    meta: [
-      { title: "Agendar Aula Experimental — Muay Thai Particular — André Rediss" },
-      { name: "description", content: "Agende sua aula experimental de Muay Thai Particular com André Rediss em Guaíba - RS." },
-    ],
-  }),
+  head: () =>
+    pageSeo({
+      path: "/treinar/muaythai/agendar",
+      title: "Agendar Aula Experimental — Muay Thai Particular — André Rediss",
+      description:
+        "Agende sua aula experimental de Muay Thai Particular com André Rediss em Guaíba - RS.",
+    }),
 });
 
 function MuayThaiAgendarPage() {
