@@ -65,3 +65,25 @@ Deploys through EasyPanel (service `team-rediss-site`) with Nixpacks 1.41.0, fro
 The production runtime is Node 22, set in two places that must always agree: `.nvmrc` (`22`) and EasyPanel's "Pacotes Nix" field (`nodejs_22`). Do not remove `.nvmrc`: without it Nixpacks falls back to its default `nodejs_18`, which has been removed from Nix as end-of-life, and the build fails with `Node.js 18.x has reached End-Of-Life and has been removed`. To change the Node version, change both together.
 
 Do not add a second Node package (for example `nodejs_20`) or `NIXPACKS_NODE_VERSION` in EasyPanel, and do not re-add `nixPkgs` to `nixpacks.toml`. Two Node versions in the same Nix environment cause a dependency-file conflict during image creation. The canonical production domain is `https://andrerediss.com`.
+
+## Pending: Vite 8 migration
+
+Do this in its own branch and session, never bundled with other changes; the booking flow must keep working.
+
+**Current state (Dec 2026):** `vite` `~7.3.8` and `@tanstack/react-start` `~1.168.61` are pinned with `~` on purpose. That is the newest TanStack Start that still accepts Vite 7 and already fixes the critical advisories (reflected XSS in server functions, seroval). Plain `npm audit fix` fails with a peer conflict because newer TanStack Start wants Vite 8; do not use `--force` or `--legacy-peer-deps`. `npm audit` still reports about 11 high advisories, mostly build-time tooling (`@cloudflare/vite-plugin`, `wrangler`, `miniflare`, `sharp`, `undici`), which go away with the upgrade.
+
+**What has to move together:**
+- `vite` 7 → 8. Vite 8 replaces Rollup/esbuild with Rolldown, so the build output can change.
+- `@vitejs/plugin-react` 5 → 6 (6 requires Vite 8).
+- `@lovable.dev/vite-tanstack-config` 1.5 → 2.x. Version 2 adds a `nitro` peer dependency, which changes how the SSR server is built. This is the main risk.
+- `@tanstack/react-start` and `@tanstack/react-router` to current versions (remove the `~` pins).
+- `@tailwindcss/vite`, `@cloudflare/vite-plugin` and `vite-tsconfig-paths` already accept Vite 8. `cloudflare: false` is set in `vite.config.ts`, so check whether `@cloudflare/vite-plugin` can be dropped.
+
+**Main risk:** `server.mjs` imports `./dist/server/server.js` and serves `dist/client`. If the new config (nitro) changes the output paths or the server entry's shape (`handler.fetch`), production breaks. Adapt `server.mjs` instead of changing `nixpacks.toml` or the EasyPanel commands; if those must change, keep both in sync (see Deployment).
+
+**Checklist before merging to `main`:**
+1. `nvm use` (Node 22), `npm ci --ignore-scripts`, `npm run build`, `npx tsc --noEmit -p .`.
+2. `PORT=3100 node server.mjs` and check every route in `public/sitemap.xml` (200 + correct `<title>`/canonical), the 404 page, the 301 redirects (`/treinar/`, `/treinar/turma/studio-top-fitness`, `/treinar/turma/ct-ishigeki/interesse`) and the content types of `sitemap.xml`, `robots.txt`, `favicon.ico`, `og-image.jpg`.
+3. Browser test of both booking flows (`/treinar/personal/agendar`, `/treinar/muaythai/agendar`) and the turma form, with the POSTs to `/webhook/agendar/...` and `/webhook/interesse/...` intercepted so no real booking or signup is created. Slots only load from localhost with CORS disabled in the test browser (e.g. Chromium `--disable-web-security`).
+4. Compare screenshots (mobile and desktop) against production: the look must not change.
+5. After deploy, repeat steps 2 and 3 against `https://andrerediss.com`.
