@@ -107,3 +107,25 @@ Done so far (Dec 22, 2026, all deployed to production):
 6. Baseline check: ask ChatGPT, Gemini, and Perplexity "personal trainer em Guaíba" and "muay thai em Guaíba", record the answers, and repeat in 1 to 2 months.
 
 If a listing gives a verification code or meta tag for the site, add it to the root `head()` in `src/routes/__root.tsx` (or as a file in `public/`), then build and test as usual.
+
+## Pending: site content for local search and AI (later session)
+
+Goal: rank for searches such as "muay thai em Guaíba" and "personal trainer perto de mim", and be cited by AI search. Start with the `seo-audit` skill (its `references/` cover technical SEO, on-page/E-E-A-T and local SEO) to confirm the priorities against the live site. Its description points to `ai-seo`, `schema` and `programmatic-seo` skills, which are not installed.
+
+Never invent facts, testimonials, titles or credentials: items marked **needs owner input** wait for the owner's material. Keep the look and the booking flow intact, and test as in the Vite 8 checklist (steps 2 to 4) before pushing.
+
+Can be done without owner input (technical, no visual change):
+1. **Footer on every page** with the Academia Moinhos Fitness address, WhatsApp and CREF. Today the home footer has only "© André Rediss" and Instagram, and the `/treinar` pages have none.
+2. **Home service cards** ("Personal Training", "Muay Thai") link to `/treinar/personal` and `/treinar/muaythai`; today they link nowhere.
+3. **`LocalBusiness` JSON-LD** in `__root.tsx`: full `PostalAddress` (R. São José, 102, Centro, Guaíba-RS, 92510-330), `geo` coordinates of the gym, `openingHoursSpecification` Monday to Friday afternoon/evening (keep it as broad as the FAQ; exact hours live in n8n).
+4. Hero text "Brasil" → "Guaíba — RS" (check the owner agrees, it is visible copy).
+5. Measure with PageSpeed Insights (mobile) and fix what it reports.
+
+Needs owner input:
+6. **Richer `/treinar/personal` and `/treinar/muaythai`**: how a class works, who it is for (beginners, women, weight loss, competition), the owner's experience in that modality, and a per-page FAQ (`<details>` + `FAQPage` JSON-LD, same pattern as the home `Faq`). Highest impact for "muay thai em Guaíba".
+7. **Real photos** (teaching, gym, competitions) with descriptive alt text, served as WebP. The site has no photo of the owner today.
+8. **"Sobre André Rediss" page**: career, Muay Thai years and grades, titles, students and instructors trained, education, CREF. Add it to `sitemap.xml` and link it from the home `Bio`.
+9. **Student testimonials**, only with written permission (name, ideally photo). Do not mark them up as `Review`/`AggregateRating` schema: Google ignores self-serving reviews on a business's own site.
+10. **Articles** answering common questions ("Muay Thai para mulheres em Guaíba", "Personal trainer vale a pena?", "Musculação ou Muay Thai para emagrecer?", "Quantos dias por semana treinar?"), written from the owner's experience, one every 2 to 3 weeks. Needs a new route (e.g. `/artigos`) and sitemap entries.
+11. **Other cities**: mention Eldorado do Sul, Barra do Ribeiro or Porto Alegre only if the owner really serves them. No city doorway pages.
+12. **Online coaching page** only if the owner sells it (targets "personal trainer online" nationwide).
