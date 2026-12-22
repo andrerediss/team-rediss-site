@@ -239,10 +239,10 @@ function getFaqItems(yearsOfPractice: number): FaqItem[] {
         "Atendo de segunda a sexta, à tarde e à noite. Os horários livres aparecem no calendário de agendamento do site, que acompanha a minha agenda.",
     },
     {
-      question: "Como agendar uma aula experimental?",
+      question: "A aula experimental é gratuita? Como agendar?",
       answer:
-        "Escolha a modalidade, abra o calendário de agendamento, selecione um dia e um horário livres e informe seu nome e WhatsApp. A confirmação chega pelo WhatsApp.",
-      link: { to: "/treinar", label: "Agendar aula experimental" },
+        "Sim, a aula experimental é gratuita, tanto no personal quanto no Muay Thai particular. Para agendar, escolha a modalidade, abra o calendário, selecione um dia e um horário livres e informe seu nome e WhatsApp. A confirmação chega pelo WhatsApp.",
+      link: { to: "/treinar", label: "Agendar aula gratuita" },
     },
     {
       question: "Preciso ter experiência para começar no Muay Thai?",
