@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Instagram, Dumbbell, Flame, Laptop, ArrowRight } from "lucide-react";
+import { Instagram, Dumbbell, Flame, Laptop, ArrowRight, Plus } from "lucide-react";
 import logo from "@/assets/logo-hero.webp";
 import { useReveal } from "@/hooks/use-reveal";
 import { pageSeo } from "@/lib/seo";
@@ -40,6 +40,7 @@ function Index() {
       <Hero />
       <Bio />
       <Services />
+      <Faq />
       <CTAFooter />
       <WebDevPromo />
       <FooterBar />
@@ -203,6 +204,134 @@ function ServiceCard({
       <Icon className="h-9 w-9 text-primary" strokeWidth={1.5} />
       <h3 className="mt-6 font-display text-2xl font-black uppercase tracking-wide">{title}</h3>
       <p className="mt-3 text-muted-foreground">{desc}</p>
+    </div>
+  );
+}
+
+type FaqItem = {
+  question: string;
+  answer: string;
+  link?: { to: string; label: string };
+};
+
+function getFaqItems(yearsOfPractice: number): FaqItem[] {
+  return [
+    {
+      question: "Quanto custa personal trainer em Guaíba?",
+      answer:
+        "Os planos de personal trainer vão de R$260 por mês (1x na semana) a R$800 por mês (4x na semana) no atendimento individual. Em dupla, o valor por pessoa vai de R$180 a R$600 por mês.",
+      link: { to: "/treinar/personal", label: "Ver planos de Personal" },
+    },
+    {
+      question: "Quanto custa a aula de Muay Thai particular?",
+      answer:
+        "O Muay Thai particular custa de R$260 por mês (1x na semana) a R$800 por mês (4x na semana) na aula individual. Em dupla, o valor por pessoa vai de R$180 a R$600 por mês.",
+      link: { to: "/treinar/muaythai", label: "Ver planos de Muay Thai" },
+    },
+    {
+      question: "Onde são as aulas?",
+      answer:
+        "As aulas presenciais de personal e de Muay Thai particular são na Academia Moinhos Fitness, na R. São José, 102, Centro de Guaíba - RS. Também atendo a região metropolitana de Porto Alegre e ofereço acompanhamento online para todo o Brasil.",
+    },
+    {
+      question: "Quais são os dias e horários?",
+      answer:
+        "Atendo de segunda a sexta, à tarde e à noite. Os horários livres aparecem no calendário de agendamento do site, que acompanha a minha agenda.",
+    },
+    {
+      question: "Como agendar uma aula experimental?",
+      answer:
+        "Escolha a modalidade, abra o calendário de agendamento, selecione um dia e um horário livres e informe seu nome e WhatsApp. A confirmação chega pelo WhatsApp.",
+      link: { to: "/treinar", label: "Agendar aula experimental" },
+    },
+    {
+      question: "Preciso ter experiência para começar no Muay Thai?",
+      answer: `Não. As aulas atendem do iniciante ao competidor, com técnica, intensidade e condicionamento ajustados ao seu nível. São mais de ${yearsOfPractice} anos de prática em artes marciais.`,
+    },
+    {
+      question: "Você é formado em Educação Física?",
+      answer:
+        "Sim. Sou profissional de Educação Física registrado no CREF 040046-G/RS, pós-graduado em Bodybuilding e Estética Corporal.",
+    },
+    {
+      question: "Tem turma de Muay Thai em grupo?",
+      answer:
+        "Uma turma de Muay Thai está em formação, ainda sem data de início. Entre na lista de espera para receber as informações antes da abertura das vagas.",
+      link: { to: "/treinar/turma", label: "Entrar na lista de espera" },
+    },
+    {
+      question: "Você atende online?",
+      answer:
+        "Sim. O acompanhamento online inclui treino e orientação para alunos de qualquer lugar do Brasil.",
+    },
+  ];
+}
+
+function Faq() {
+  const ref = useReveal<HTMLDivElement>();
+  const items = getFaqItems(calcYears(1989, 10));
+
+  // Mesmo texto da página, em formato que o Google e as IAs entendem como perguntas e respostas.
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
+  return (
+    <section className="border-t border-border/50 px-6 py-24 sm:py-32">
+      <div className="mx-auto max-w-3xl">
+        <div ref={ref} className="fade-up mb-12 text-center">
+          <span className="font-display text-sm uppercase tracking-[0.4em] text-primary">
+            Dúvidas
+          </span>
+          <h2 className="mt-3 font-display text-4xl font-black uppercase sm:text-5xl">
+            Perguntas frequentes
+          </h2>
+        </div>
+        <div className="flex flex-col gap-3">
+          {items.map((item, i) => (
+            <FaqEntry key={item.question} {...item} delay={i * 50} />
+          ))}
+        </div>
+      </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+    </section>
+  );
+}
+
+function FaqEntry({ question, answer, link, delay }: FaqItem & { delay: number }) {
+  const ref = useReveal<HTMLDivElement>();
+  return (
+    <div ref={ref} className="fade-up" style={{ transitionDelay: `${delay}ms` }}>
+      {/* <details> mantém a resposta no HTML mesmo fechada, legível por buscadores e IAs. */}
+      <details className="group border border-border/50 border-l-2 border-l-primary bg-card transition hover:bg-[oklch(0.11_0_0)]">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
+          <h3 className="font-display text-lg font-black uppercase tracking-wide sm:text-xl">
+            {question}
+          </h3>
+          <Plus className="h-5 w-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-45" />
+        </summary>
+        <div className="px-6 pb-6">
+          <p className="leading-relaxed text-muted-foreground">{answer}</p>
+          {link && (
+            <Link
+              to={link.to}
+              className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary transition hover:text-foreground"
+            >
+              {link.label}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
+        </div>
+      </details>
     </div>
   );
 }

@@ -38,7 +38,9 @@ This is a marketing site for Andre Rediss (Personal Trainer and Muay Thai Coach)
 - `--gradient-dark` CSS variable used for the hero background.
 - Scroll-reveal animation: add `fade-up` class + attach the `useReveal` hook ref to trigger `.in-view` via `IntersectionObserver`.
 
-**Home route (`src/routes/index.tsx`):** The page uses inline section components: `Hero → Bio → Services → CTAFooter → WebDevPromo → FooterBar`. Contact links are module-level constants at the top of the file.
+**Home route (`src/routes/index.tsx`):** The page uses inline section components: `Hero → Bio → Services → Faq → CTAFooter → WebDevPromo → FooterBar`. Contact links are module-level constants at the top of the file.
+
+**FAQ (`Faq` in `src/routes/index.tsx`):** Questions and answers live in `getFaqItems()`, which feeds both the visible list and the `FAQPage` JSON-LD, so they never diverge. Each item uses native `<details>` so closed answers stay in the server-rendered HTML for search engines and AI crawlers; do not swap it for the shadcn/Radix Accordion, which unmounts closed content. The answers repeat facts from other pages (plan prices in `treinar/personal/index.tsx` and `treinar/muaythai/index.tsx`, the Academia Moinhos Fitness address, CREF, the turma status): when one of those changes, update the FAQ too. Hours are described only as "segunda a sexta, à tarde e à noite" because the exact window lives in n8n. The turma answer must follow the turma rules below (no start date, no promised spot).
 
 **Turma flow:** There is a single Muay Thai turma waiting list at `/treinar/turma` (`src/routes/treinar/turma/index.tsx`), with no gym named. It collects name, WhatsApp, age, and preferred shift and posts to `/webhook/interesse/turma`, which stores rows in the `interessados_turma_muay_thai` Data Table. The former per-gym pages (`studio-top-fitness`, `ct-ishigeki`) were removed; `server.mjs` 301-redirects their URLs to `/treinar/turma`. The `/webhook/interesse/turma-ishigeki` webhook is no longer used by the site. The turma has not started: the page reads "Em breve" and must not announce a start date or location until it is confirmed. The form is a waiting list only — it must not promise a spot or an enrollment, and must not redirect users to WhatsApp.
 
@@ -87,3 +89,16 @@ Do this in its own branch and session, never bundled with other changes; the boo
 3. Browser test of both booking flows (`/treinar/personal/agendar`, `/treinar/muaythai/agendar`) and the turma form, with the POSTs to `/webhook/agendar/...` and `/webhook/interesse/...` intercepted so no real booking or signup is created. Slots only load from localhost with CORS disabled in the test browser (e.g. Chromium `--disable-web-security`).
 4. Compare screenshots (mobile and desktop) against production: the look must not change.
 5. After deploy, repeat steps 2 and 3 against `https://andrerediss.com`.
+
+## Pending: search and AI visibility (next session)
+
+Done so far (Dec 2026): technical SEO on the site, the FAQ section, and the sitemap submitted to Google Search Console. Still to do, mostly outside this repo and by the owner's accounts (Claude can guide but not log in):
+
+1. **Bing Webmaster Tools** (https://www.bing.com/webmasters): add `andrerediss.com`, ideally by importing it from Google Search Console, then submit `https://andrerediss.com/sitemap.xml`. ChatGPT search and Copilot rely on Bing's index.
+2. **Bing Places for Business** (https://www.bingplaces.com): create the listing, or import it from the Google Business Profile if one exists.
+3. **Apple Business Connect** (https://businessconnect.apple.com): create the listing for Apple Maps and Siri.
+4. **Google Business Profile**: confirm it exists and is complete (category "Personal trainer", Guaíba service area, site link, WhatsApp, photos), and ask students for reviews that mention the modality and Guaíba.
+5. Use the same business name, phone (+55 51 98922-5787), city, and site URL in every listing and on Instagram.
+6. Baseline check: ask ChatGPT, Gemini, and Perplexity "personal trainer em Guaíba" and "muay thai em Guaíba", record the answers, and repeat in 1 to 2 months.
+
+If a listing gives a verification code or meta tag for the site, add it to the root `head()` in `src/routes/__root.tsx` (or as a file in `public/`), then build and test as usual.
