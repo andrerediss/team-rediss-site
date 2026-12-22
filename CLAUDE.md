@@ -40,7 +40,7 @@ This is a marketing site for Andre Rediss (Personal Trainer and Muay Thai Coach)
 
 **Home route (`src/routes/index.tsx`):** The page uses inline section components: `Hero → Bio → Services → Faq → CTAFooter → WebDevPromo → FooterBar`. Contact links are module-level constants at the top of the file.
 
-**FAQ (`Faq` in `src/routes/index.tsx`):** Questions and answers live in `getFaqItems()`, which feeds both the visible list and the `FAQPage` JSON-LD, so they never diverge. Each item uses native `<details>` so closed answers stay in the server-rendered HTML for search engines and AI crawlers; do not swap it for the shadcn/Radix Accordion, which unmounts closed content. The answers repeat facts from other pages (plan prices in `treinar/personal/index.tsx` and `treinar/muaythai/index.tsx`, the Academia Moinhos Fitness address, CREF, the turma status): when one of those changes, update the FAQ too. Hours are described only as "segunda a sexta, à tarde e à noite" because the exact window lives in n8n. The turma answer must follow the turma rules below (no start date, no promised spot).
+**FAQ (`Faq` in `src/routes/index.tsx`):** Questions and answers live in `getFaqItems()`, which feeds both the visible list and the `FAQPage` JSON-LD, so they never diverge. Each item uses native `<details>` so closed answers stay in the server-rendered HTML for search engines and AI crawlers; do not swap it for the shadcn/Radix Accordion, which unmounts closed content. The answers repeat facts from other pages (plan prices in `treinar/personal/index.tsx` and `treinar/muaythai/index.tsx`, the Academia Moinhos Fitness address, CREF, the turma status): when one of those changes, update the FAQ too. Hours are described only as "segunda a sexta, à tarde e à noite" because the exact window lives in n8n. The trial class (aula experimental) is free for both Personal and Muay Thai particular, as confirmed by the owner in Dec 2026; the FAQ states this. The turma answer must follow the turma rules below (no start date, no promised spot).
 
 **Turma flow:** There is a single Muay Thai turma waiting list at `/treinar/turma` (`src/routes/treinar/turma/index.tsx`), with no gym named. It collects name, WhatsApp, age, and preferred shift and posts to `/webhook/interesse/turma`, which stores rows in the `interessados_turma_muay_thai` Data Table. The former per-gym pages (`studio-top-fitness`, `ct-ishigeki`) were removed; `server.mjs` 301-redirects their URLs to `/treinar/turma`. The `/webhook/interesse/turma-ishigeki` webhook is no longer used by the site. The turma has not started: the page reads "Em breve" and must not announce a start date or location until it is confirmed. The form is a waiting list only — it must not promise a spot or an enrollment, and must not redirect users to WhatsApp.
 
@@ -92,7 +92,12 @@ Do this in its own branch and session, never bundled with other changes; the boo
 
 ## Pending: search and AI visibility (next session)
 
-Done so far (Dec 2026): technical SEO on the site, the FAQ section, and the sitemap submitted to Google Search Console. Still to do, mostly outside this repo and by the owner's accounts (Claude can guide but not log in):
+Done so far (Dec 22, 2026, all deployed to production):
+- Security: `@tanstack/react-start` 1.168.61 and `vite` 7.3.8 (no critical advisories left; see the Vite 8 section).
+- Technical SEO: per-route `pageSeo()`, favicons, `og-image.jpg`, WebP hero image, visible home `h1`, `Person` + `LocalBusiness` JSON-LD, correct content types for `sitemap.xml`/`robots.txt`, 301 for trailing slashes, Portuguese 404 and error pages.
+- Turma reduced to a single waiting list at `/treinar/turma` (old per-gym URLs redirect there).
+- Home FAQ section with `FAQPage` JSON-LD, including that the trial class is free.
+- Sitemap submitted to Google Search Console by the owner. Still to do, mostly outside this repo and by the owner's accounts (Claude can guide but not log in):
 
 1. **Bing Webmaster Tools** (https://www.bing.com/webmasters): add `andrerediss.com`, ideally by importing it from Google Search Console, then submit `https://andrerediss.com/sitemap.xml`. ChatGPT search and Copilot rely on Bing's index.
 2. **Bing Places for Business** (https://www.bingplaces.com): create the listing, or import it from the Google Business Profile if one exists.

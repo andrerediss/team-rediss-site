@@ -40,9 +40,16 @@ npm run format
 - `src/routes/treinar/personal/` e `src/routes/treinar/muaythai/`: planos, local e agendamento de aula experimental.
 - `src/routes/treinar/turma/`: lista de espera da turma de Muay Thai (`index.tsx`), sem academia definida.
 - `src/lib/seo.ts`: `pageSeo()`, que monta título, descrição, canonical e as tags de prévia (Open Graph/Twitter) de cada rota.
+- `public/`: `sitemap.xml`, `robots.txt`, favicons (`favicon.ico`, `icon-192.png`, `apple-touch-icon.png`) e a imagem de compartilhamento `og-image.jpg`.
 - `src/components/`: componentes reutilizáveis e primitives shadcn/ui.
 - `src/styles.css`: tokens visuais, tipografia e estilos globais.
 - `src/routeTree.gen.ts`: arquivo gerado automaticamente pelo roteador; não editar manualmente.
+
+## Perguntas Frequentes
+
+A home tem uma seção de perguntas frequentes (`Faq` em `src/routes/index.tsx`). As perguntas e respostas ficam em `getFaqItems()`, que alimenta tanto a lista visível quanto os dados estruturados `FAQPage`. Cada item usa `<details>` para que as respostas fiquem no HTML mesmo fechadas, legíveis pelo Google e pelas IAs.
+
+As respostas repetem informações de outras páginas: valores dos planos, endereço da Academia Moinhos Fitness, CREF, situação da turma e aula experimental gratuita (Personal e Muay Thai particular). Ao mudar alguma delas, atualize também a FAQ.
 
 ## Turma De Muay Thai
 
