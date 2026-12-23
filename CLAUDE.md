@@ -110,7 +110,7 @@ If a listing gives a verification code or meta tag for the site, add it to the r
 
 ## Pending: site content for local search and AI (later session)
 
-Goal: rank for searches such as "muay thai em Guaíba" and "personal trainer perto de mim", and be cited by AI search. Start with the `seo-audit` skill (its `references/` cover technical SEO, on-page/E-E-A-T and local SEO) to confirm the priorities against the live site. Its description points to `ai-seo`, `schema` and `programmatic-seo` skills, which are not installed.
+Goal: rank for searches such as "muay thai em Guaíba" and "personal trainer perto de mim", and be cited by AI search. Start with the `seo-audit` skill (its `references/` cover technical SEO, on-page/E-E-A-T and local SEO) to confirm the priorities against the live site. Use the `ai-seo` skill for AI search (ChatGPT, Perplexity, AI Overviews). The `schema` and `programmatic-seo` skills it mentions are not installed.
 
 Never invent facts, testimonials, titles or credentials: items marked **needs owner input** wait for the owner's material. Keep the look and the booking flow intact, and test as in the Vite 8 checklist (steps 2 to 4) before pushing.
 
