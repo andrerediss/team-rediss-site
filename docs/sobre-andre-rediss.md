@@ -20,7 +20,8 @@ Use estes fatos como estão. Não acrescente títulos, números ou nomes que nã
 ## Notas para usar no site
 
 - **Anos de prática:** o site já calcula com `calcYears(1989, 10)` em `src/routes/index.tsx` (27 anos em dez/2026), o que bate com o currículo. Reaproveite essa função em vez de escrever o número fixo.
-- **Anos como treinador:** "há 18 anos" envelhece. Confirmar com o dono o ano em que começou a dar aula (provavelmente 2008) e calcular a partir dele.
+- **Anos como treinador:** o dono começou a dar aula aos 18 anos (nasceu em 6/4/1989; não lembra o ano exato). Use `calcYears(1989, 18)` em vez de "18 anos" fixo: dá 19 anos em dez/2026 e bate com o "há 18 anos" do currículo, escrito antes do aniversário de 2026.
 - **Formação:** o currículo diz "Bacharel em Educação Física"; a home diz "pós-graduado em Bodybuilding e Estética Corporal". As duas coisas podem aparecer juntas.
-- **A confirmar com o dono antes de publicar:** grafia dos nomes (Arjarn Gae Sor.Kaewsuek, Kru Nuch, Pairojnoi Sor. Siamchai, Kamankan, AMTI), se ainda atua como árbitro, e se quer citar resultados ou quantos professores formou (a home diz "formei professores", sem número).
+- **Confirmado pelo dono (22/12/2026):** a grafia dos nomes acima está correta. Ele formou professores, mas prefere não citar o número: escreva só "formei professores", como na home.
+- **A confirmar antes de publicar:** se ainda atua como árbitro (escrever no presente ou no passado).
 - **JSON-LD (`Person` em `__root.tsx`):** dá para acrescentar `hasCredential` (bacharelado, CREF, capacitação CBMTT 2009) e `memberOf` (Conselho de Muaythai do RS) quando a página "Sobre" for criada.
