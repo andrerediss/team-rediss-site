@@ -3,15 +3,10 @@ import { Instagram, Dumbbell, Flame, Laptop, ArrowRight, Plus } from "lucide-rea
 import logo from "@/assets/logo-hero.webp";
 import { useReveal } from "@/hooks/use-reveal";
 import { pageSeo } from "@/lib/seo";
+import { calcYears } from "@/lib/years";
 
 const WHATSAPP = "https://wa.me/5551989225787";
 const INSTAGRAM = "https://instagram.com/andrerediss";
-
-function calcYears(birthYear: number, startAge: number): number {
-  const today = new Date();
-  const birthdayThisYear = new Date(today.getFullYear(), 3, 6);
-  return today.getFullYear() - birthYear - startAge - (today < birthdayThisYear ? 1 : 0);
-}
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -135,6 +130,12 @@ function Bio() {
           Atendo presencialmente em Guaíba — RS e região metropolitana de Porto Alegre, com opção de
           acompanhamento 100% online para todo o Brasil.
         </p>
+        <Link
+          to="/sobre"
+          className="mt-8 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-muted-foreground/60 transition hover:text-primary"
+        >
+          Conheça minha trajetória →
+        </Link>
       </div>
     </section>
   );

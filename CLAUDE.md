@@ -58,7 +58,9 @@ Working hours are configured in n8n, not in this repo. Only free slots are offer
 - The `[Personal]` / `[Muay Thai] Confirmar Agendamento` workflows do not validate the hour; they only create the Calendar event and send the WhatsApp messages.
 - The personal Telegram assistant (`[Assistente] Aviso de Novo Agendamento`, documented in `../assistente/README.md`) reads these Calendar events and depends on their format: summary `Aula Experimental — <Modalidade> — <Nome>` and a description containing `WhatsApp: <número>` and `Agendado pelo site`. If you change that format in either `Confirmar Agendamento` workflow, update the "Monta Aviso" node too; otherwise the booking alert stops silently. The assistant's daily summary and `/agenda` also use the same 14:00–22:00 window as `[Personal] Slots Disponíveis`, so keep them in sync.
 
-**`calcYears` utility (index.tsx):** Computes years of martial arts practice from birth year + starting age, accounting for the April 6 birthday.
+**`calcYears` utility (`src/lib/years.ts`):** Computes years from birth year + starting age, accounting for the April 6 birthday. Martial arts practice starts at age 10 and Muay Thai coaching at 18 (`MARTIAL_ARTS_START_AGE`, `COACHING_START_AGE`).
+
+**About page (`src/routes/sobre.tsx`):** Facts come only from the owner's CV in `docs/sobre-andre-rediss.md`; keep the two in sync and do not add titles or numbers that are not there. Refereeing is written in the past tense.
 
 ## Deployment
 
@@ -124,7 +126,7 @@ Can be done without owner input (technical, no visual change):
 Needs owner input:
 6. **Richer `/treinar/personal` and `/treinar/muaythai`**: how a class works, who it is for (beginners, women, weight loss, competition), the owner's experience in that modality, and a per-page FAQ (`<details>` + `FAQPage` JSON-LD, same pattern as the home `Faq`). Highest impact for "muay thai em Guaíba".
 7. **Real photos** (teaching, gym, competitions) with descriptive alt text, served as WebP. The site has no photo of the owner today.
-8. **"Sobre André Rediss" page** (the owner's CV is in `docs/sobre-andre-rediss.md`): career, Muay Thai years and grades, titles, students and instructors trained, education, CREF. Add it to `sitemap.xml` and link it from the home `Bio`.
+8. ~~**"Sobre André Rediss" page**~~ Done: `/sobre` (`src/routes/sobre.tsx`), built from `docs/sobre-andre-rediss.md`, linked from the home `Bio` ("Conheça minha trajetória"), in the sitemap, with `ProfilePage` JSON-LD and `hasCredential` on the `Person`. Add photos to it when the owner sends them (item 7).
 9. **Student testimonials**, only with written permission (name, ideally photo). Do not mark them up as `Review`/`AggregateRating` schema: Google ignores self-serving reviews on a business's own site.
 10. **Articles** answering common questions ("Muay Thai para mulheres em Guaíba", "Personal trainer vale a pena?", "Musculação ou Muay Thai para emagrecer?", "Quantos dias por semana treinar?"), written from the owner's experience, one every 2 to 3 weeks. Needs a new route (e.g. `/artigos`) and sitemap entries.
 11. **Other cities**: mention Eldorado do Sul, Barra do Ribeiro or Porto Alegre only if the owner really serves them. No city doorway pages.

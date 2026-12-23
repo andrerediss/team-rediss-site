@@ -30,6 +30,23 @@ const structuredData = {
         "Artes Marciais",
         "Estética Corporal",
       ],
+      hasCredential: [
+        {
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "degree",
+          name: "Bacharelado em Educação Física",
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "Registro profissional",
+          name: "CREF 040046-G/RS",
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "certificate",
+          name: "Treinador de Muay Thai capacitado pela CBMTT (2009)",
+        },
+      ],
     },
     {
       "@type": "LocalBusiness",

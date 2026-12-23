@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as TreinarRouteImport } from './routes/treinar'
 import { Route as TreinarIndexRouteImport } from './routes/treinar/index'
 import { Route as TreinarMuaythaiRouteImport } from './routes/treinar/muaythai'
@@ -24,6 +25,11 @@ import { Route as TreinarTurmaIndexRouteImport } from './routes/treinar/turma/in
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TreinarRoute = TreinarRouteImport.update({
@@ -79,6 +85,7 @@ const TreinarTurmaIndexRoute = TreinarTurmaIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/sobre': typeof SobreRoute
   '/treinar': typeof TreinarRouteWithChildren
   '/treinar/muaythai': typeof TreinarMuaythaiRouteWithChildren
   '/treinar/personal': typeof TreinarPersonalRouteWithChildren
@@ -92,6 +99,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/sobre': typeof SobreRoute
   '/treinar': typeof TreinarIndexRoute
   '/treinar/muaythai/agendar': typeof TreinarMuaythaiAgendarRoute
   '/treinar/personal/agendar': typeof TreinarPersonalAgendarRoute
@@ -102,6 +110,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/sobre': typeof SobreRoute
   '/treinar': typeof TreinarRouteWithChildren
   '/treinar/muaythai': typeof TreinarMuaythaiRouteWithChildren
   '/treinar/personal': typeof TreinarPersonalRouteWithChildren
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/sobre'
     | '/treinar'
     | '/treinar/muaythai'
     | '/treinar/personal'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/sobre'
     | '/treinar'
     | '/treinar/muaythai/agendar'
     | '/treinar/personal/agendar'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/sobre'
     | '/treinar'
     | '/treinar/muaythai'
     | '/treinar/personal'
@@ -153,6 +165,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SobreRoute: typeof SobreRoute
   TreinarRoute: typeof TreinarRouteWithChildren
 }
 
@@ -163,6 +176,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/treinar': {
@@ -297,6 +317,7 @@ const TreinarRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SobreRoute: SobreRoute,
   TreinarRoute: TreinarRouteWithChildren,
 }
 export const routeTree = rootRouteImport
