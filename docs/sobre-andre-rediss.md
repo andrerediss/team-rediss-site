@@ -23,5 +23,5 @@ Use estes fatos como estão. Não acrescente títulos, números ou nomes que nã
 - **Anos como treinador:** o dono começou a dar aula aos 18 anos (nasceu em 6/4/1989; não lembra o ano exato). Use `calcYears(1989, 18)` em vez de "18 anos" fixo: dá 19 anos em dez/2026 e bate com o "há 18 anos" do currículo, escrito antes do aniversário de 2026.
 - **Formação:** o currículo diz "Bacharel em Educação Física"; a home diz "pós-graduado em Bodybuilding e Estética Corporal". As duas coisas podem aparecer juntas.
 - **Confirmado pelo dono (22/12/2026):** a grafia dos nomes acima está correta. Ele formou professores, mas prefere não citar o número: escreva só "formei professores", como na home.
-- **A confirmar antes de publicar:** se ainda atua como árbitro (escrever no presente ou no passado).
+- **Arbitragem:** o dono não atua mais como árbitro e não lembra quando parou. Escreva no passado e sem data de término (por exemplo, "Atuou como árbitro profissional pelo Conselho de Muaythai do RS").
 - **JSON-LD (`Person` em `__root.tsx`):** dá para acrescentar `hasCredential` (bacharelado, CREF, capacitação CBMTT 2009) e `memberOf` (Conselho de Muaythai do RS) quando a página "Sobre" for criada.
