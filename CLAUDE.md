@@ -124,7 +124,7 @@ Can be done without owner input (technical, no visual change):
 Needs owner input:
 6. **Richer `/treinar/personal` and `/treinar/muaythai`**: how a class works, who it is for (beginners, women, weight loss, competition), the owner's experience in that modality, and a per-page FAQ (`<details>` + `FAQPage` JSON-LD, same pattern as the home `Faq`). Highest impact for "muay thai em Guaíba".
 7. **Real photos** (teaching, gym, competitions) with descriptive alt text, served as WebP. The site has no photo of the owner today.
-8. **"Sobre André Rediss" page**: career, Muay Thai years and grades, titles, students and instructors trained, education, CREF. Add it to `sitemap.xml` and link it from the home `Bio`.
+8. **"Sobre André Rediss" page** (the owner's CV is in `docs/sobre-andre-rediss.md`): career, Muay Thai years and grades, titles, students and instructors trained, education, CREF. Add it to `sitemap.xml` and link it from the home `Bio`.
 9. **Student testimonials**, only with written permission (name, ideally photo). Do not mark them up as `Review`/`AggregateRating` schema: Google ignores self-serving reviews on a business's own site.
 10. **Articles** answering common questions ("Muay Thai para mulheres em Guaíba", "Personal trainer vale a pena?", "Musculação ou Muay Thai para emagrecer?", "Quantos dias por semana treinar?"), written from the owner's experience, one every 2 to 3 weeks. Needs a new route (e.g. `/artigos`) and sitemap entries.
 11. **Other cities**: mention Eldorado do Sul, Barra do Ribeiro or Porto Alegre only if the owner really serves them. No city doorway pages.
