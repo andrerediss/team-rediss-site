@@ -129,3 +129,8 @@ Needs owner input:
 10. **Articles** answering common questions ("Muay Thai para mulheres em Guaíba", "Personal trainer vale a pena?", "Musculação ou Muay Thai para emagrecer?", "Quantos dias por semana treinar?"), written from the owner's experience, one every 2 to 3 weeks. Needs a new route (e.g. `/artigos`) and sitemap entries.
 11. **Other cities**: mention Eldorado do Sul, Barra do Ribeiro or Porto Alegre only if the owner really serves them. No city doorway pages.
 12. **Online coaching page** only if the owner sells it (targets "personal trainer online" nationwide).
+
+## Small leftovers
+
+- The unused n8n webhook `/webhook/interesse/turma-ishigeki` and its `interessados_turma_ct_ishigeki` Data Table still exist, and the table holds signups from the old CT Ishigeki page. Ask the owner before deactivating the workflow or moving those rows into `interessados_turma_muay_thai`; never delete the rows without approval.
+- `npm run lint` reports 9 Prettier formatting errors in `vite.config.ts` (pre-existing, fixable with `npx eslint --fix vite.config.ts`). Fix them in a separate commit and confirm `npm run build` still passes.
