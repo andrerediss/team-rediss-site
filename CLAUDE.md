@@ -58,7 +58,7 @@ Working hours are configured in n8n, not in this repo. Only free slots are offer
 - The `[Personal]` / `[Muay Thai] Confirmar Agendamento` workflows do not validate the hour; they only create the Calendar event and send the WhatsApp messages.
 - The personal Telegram assistant (`[Assistente] Aviso de Novo Agendamento`, documented in `../assistente/README.md`) reads these Calendar events and depends on their format: summary `Aula Experimental — <Modalidade> — <Nome>` and a description containing `WhatsApp: <número>` and `Agendado pelo site`. If you change that format in either `Confirmar Agendamento` workflow, update the "Monta Aviso" node too; otherwise the booking alert stops silently. The assistant's daily summary and `/agenda` also use the same 14:00–22:00 window as `[Personal] Slots Disponíveis`, so keep them in sync.
 
-**`calcYears` utility (`src/lib/years.ts`):** Computes years from birth year + starting age, accounting for the April 6 birthday. Martial arts practice starts at age 10 and Muay Thai coaching at 18 (`MARTIAL_ARTS_START_AGE`, `COACHING_START_AGE`).
+**`calcYears` utility (`src/lib/years.ts`):** Computes years from birth year + starting age, accounting for the April 6 birthday. Martial arts practice starts at age 10 and Muay Thai coaching at 18 (`MARTIAL_ARTS_START_AGE`, `COACHING_START_AGE`). Never hardcode a year count such as "27 anos": page text and meta descriptions (including the defaults in `__root.tsx`) use `martialArtsYears()` or `calcYears()`, so they change by themselves every April 6. Fixed dates in the CV (2009, 2011, 2015…) stay as plain text.
 
 **About page (`src/routes/sobre.tsx`):** Facts come only from the owner's CV in `docs/sobre-andre-rediss.md`; keep the two in sync and do not add titles or numbers that are not there. Refereeing is written in the past tense.
 
@@ -99,6 +99,7 @@ Done so far (Dec 22, 2026, all deployed to production):
 - Technical SEO: per-route `pageSeo()`, favicons, `og-image.jpg`, WebP hero image, visible home `h1`, `Person` + `LocalBusiness` JSON-LD, correct content types for `sitemap.xml`/`robots.txt`, 301 for trailing slashes, Portuguese 404 and error pages.
 - Turma reduced to a single waiting list at `/treinar/turma` (old per-gym URLs redirect there).
 - Home FAQ section with `FAQPage` JSON-LD, including that the trial class is free.
+- About page `/sobre` (Dec 23, 2026), and year counts computed everywhere, including meta descriptions.
 - Sitemap submitted to Google Search Console by the owner. Still to do, mostly outside this repo and by the owner's accounts (Claude can guide but not log in):
 
 1. **Bing Webmaster Tools** (https://www.bing.com/webmasters): add `andrerediss.com`, ideally by importing it from Google Search Console, then submit `https://andrerediss.com/sitemap.xml`. ChatGPT search and Copilot rely on Bing's index.

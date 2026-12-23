@@ -39,6 +39,8 @@ npm run format
 - `src/routes/treinar/`: seletor de modalidade (Personal, Muay Thai particular e turma).
 - `src/routes/treinar/personal/` e `src/routes/treinar/muaythai/`: planos, local e agendamento de aula experimental.
 - `src/routes/treinar/turma/`: lista de espera da turma de Muay Thai (`index.tsx`), sem academia definida.
+- `src/routes/sobre.tsx`: página "Sobre" (`/sobre`) com a trajetória do André, feita a partir do currículo em `docs/sobre-andre-rediss.md`. Não acrescente títulos ou números que não estejam no currículo.
+- `src/lib/years.ts`: `calcYears()` e `martialArtsYears()`. Os anos de artes marciais (desde os 10) e de treinador (desde os 18) são calculados e mudam sozinhos a cada 6 de abril; não escreva o número fixo em textos nem em descrições.
 - `src/lib/seo.ts`: `pageSeo()`, que monta título, descrição, canonical e as tags de prévia (Open Graph/Twitter) de cada rota.
 - `public/`: `sitemap.xml`, `robots.txt`, favicons (`favicon.ico`, `icon-192.png`, `apple-touch-icon.png`) e a imagem de compartilhamento `og-image.jpg`.
 - `src/components/`: componentes reutilizáveis e primitives shadcn/ui.
