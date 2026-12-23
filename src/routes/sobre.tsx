@@ -3,7 +3,13 @@ import { ChevronLeft, ArrowRight, Award, GraduationCap, Scale, Users } from "luc
 import type { ReactNode } from "react";
 import { useReveal } from "@/hooks/use-reveal";
 import { pageSeo, SITE_URL } from "@/lib/seo";
-import { BIRTH_YEAR, COACHING_START_AGE, MARTIAL_ARTS_START_AGE, calcYears } from "@/lib/years";
+import {
+  BIRTH_YEAR,
+  COACHING_START_AGE,
+  MARTIAL_ARTS_START_AGE,
+  calcYears,
+  martialArtsYears,
+} from "@/lib/years";
 
 // Facts come from the owner's CV in docs/sobre-andre-rediss.md. Do not add titles,
 // numbers or names that are not there.
@@ -14,8 +20,7 @@ export const Route = createFileRoute("/sobre")({
     pageSeo({
       path: "/sobre",
       title: "Sobre André Rediss — Treinador de Muay Thai e Personal em Guaíba",
-      description:
-        "Trajetória de André Rediss: mais de 27 anos de artes marciais, treinador de Muay Thai capacitado pela CBMTT, ex-atleta e sócio-fundador do Conselho de Muaythai do RS. CREF 040046-G/RS.",
+      description: `Trajetória de André Rediss: mais de ${martialArtsYears()} anos de artes marciais, treinador de Muay Thai capacitado pela CBMTT, ex-atleta e sócio-fundador do Conselho de Muaythai do RS. CREF 040046-G/RS.`,
     }),
 });
 

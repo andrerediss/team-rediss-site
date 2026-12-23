@@ -3,7 +3,7 @@ import { Instagram, Dumbbell, Flame, Laptop, ArrowRight, Plus } from "lucide-rea
 import logo from "@/assets/logo-hero.webp";
 import { useReveal } from "@/hooks/use-reveal";
 import { pageSeo } from "@/lib/seo";
-import { calcYears } from "@/lib/years";
+import { calcYears, martialArtsYears } from "@/lib/years";
 
 const WHATSAPP = "https://wa.me/5551989225787";
 const INSTAGRAM = "https://instagram.com/andrerediss";
@@ -14,8 +14,7 @@ export const Route = createFileRoute("/")({
     const seo = pageSeo({
       path: "/",
       title: "André Rediss — Personal Trainer & Muay Thai Coach em Guaíba",
-      description:
-        "Personal Trainer e Treinador de Muay Thai em Guaíba e região. Mais de 27 anos de Artes Marciais. Especialista em Musculação e Estética Corporal. Treino com método e resultado real.",
+      description: `Personal Trainer e Treinador de Muay Thai em Guaíba e região. Mais de ${martialArtsYears()} anos de Artes Marciais. Especialista em Musculação e Estética Corporal. Treino com método e resultado real.`,
       socialTitle: "André Rediss — Personal Trainer & Muay Thai Coach",
     });
     return {

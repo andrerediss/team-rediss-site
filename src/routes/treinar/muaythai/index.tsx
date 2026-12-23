@@ -3,6 +3,7 @@ import { Flame, MapPin, ChevronLeft, ArrowRight, CalendarDays } from "lucide-rea
 import { useEffect } from "react";
 import { useReveal } from "@/hooks/use-reveal";
 import { prefetchSlots, SLOTS_ENDPOINTS } from "@/lib/slots";
+import { martialArtsYears } from "@/lib/years";
 import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/treinar/muaythai/")({
@@ -11,8 +12,7 @@ export const Route = createFileRoute("/treinar/muaythai/")({
     pageSeo({
       path: "/treinar/muaythai",
       title: "Muay Thai Particular em Guaíba — André Rediss",
-      description:
-        "Aulas de Muay Thai individual ou em dupla em Guaíba - RS. Planos de 1x a 4x por semana. Mais de 27 anos de experiência.",
+      description: `Aulas de Muay Thai individual ou em dupla em Guaíba - RS. Planos de 1x a 4x por semana. Mais de ${martialArtsYears()} anos de experiência.`,
     }),
 });
 

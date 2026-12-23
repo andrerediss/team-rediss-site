@@ -11,3 +11,8 @@ export function calcYears(birthYear: number, startAge: number): number {
 export const BIRTH_YEAR = 1989;
 export const MARTIAL_ARTS_START_AGE = 10;
 export const COACHING_START_AGE = 18;
+
+/** Years of martial arts practice, for texts such as "Mais de N anos de Artes Marciais". */
+export function martialArtsYears(): number {
+  return calcYears(BIRTH_YEAR, MARTIAL_ARTS_START_AGE);
+}

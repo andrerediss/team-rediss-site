@@ -1,6 +1,7 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { martialArtsYears } from "@/lib/years";
 import { OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 const WHATSAPP_PHONE = "+55-51-98922-5787";
@@ -112,15 +113,13 @@ export const Route = createRootRoute({
       { title: "André Rediss — Personal Trainer & Muay Thai Coach em Guaíba" },
       {
         name: "description",
-        content:
-          "Personal Trainer e Treinador de Muay Thai em Guaíba - RS. Mais de 27 anos de Artes Marciais.",
+        content: `Personal Trainer e Treinador de Muay Thai em Guaíba - RS. Mais de ${martialArtsYears()} anos de Artes Marciais.`,
       },
       { name: "author", content: "André Rediss" },
       { property: "og:title", content: "André Rediss — Personal Trainer & Muay Thai Coach" },
       {
         property: "og:description",
-        content:
-          "Personal Trainer e Treinador de Muay Thai em Guaíba - RS. Mais de 27 anos de Artes Marciais.",
+        content: `Personal Trainer e Treinador de Muay Thai em Guaíba - RS. Mais de ${martialArtsYears()} anos de Artes Marciais.`,
       },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
@@ -132,8 +131,7 @@ export const Route = createRootRoute({
       { name: "twitter:title", content: "André Rediss — Personal Trainer & Muay Thai Coach" },
       {
         name: "twitter:description",
-        content:
-          "Personal Trainer e Treinador de Muay Thai em Guaíba - RS. Mais de 27 anos de Artes Marciais.",
+        content: `Personal Trainer e Treinador de Muay Thai em Guaíba - RS. Mais de ${martialArtsYears()} anos de Artes Marciais.`,
       },
       { name: "twitter:image", content: OG_IMAGE },
     ],
